@@ -1,0 +1,130 @@
+# Property management — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/moveinfo"
+    replace: "Hi {{form1.tenant_name}},\nWelcome to {{form1.property}}! Here are the details for your move-in on {{form1.move_in_date}}:\nKeys: {{form1.keys}}\nParking: {{form1.parking}}\nPlease take photos of the unit on move-in day and send us any issues within {{form1.days}} days."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "tenant name: [[tenant_name]]\nproperty: [[property]]\nmove in date: [[move_in_date]]\nkeys: [[keys]]\nparking: [[parking]]\ndays: [[days]]"
+          fields:
+            keys:
+              type: choice
+              values:
+                - "pick up at the office"
+                - "in the lockbox"
+                - "handed over at the unit"
+            days:
+              type: choice
+              values:
+                - "3"
+                - "5"
+                - "7"
+  - trigger: "/repairok"
+    replace: "Hi {{form1.tenant_name}},\nThank you for reporting the problem with {{form1.issue}} in unit {{form1.unit}}. We have logged your request and will contact you by {{d1}} to arrange a time for the repair.\nIf it gets worse, especially with water, gas or electricity, please call [Phone] right away."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 86400
+      - name: form1
+        type: form
+        params:
+          layout: "tenant name: [[tenant_name]]\nissue: [[issue]]\nunit: [[unit]]"
+  - trigger: "/rentdue"
+    replace: "Hi {{form1.tenant_name}}, a friendly reminder that rent for {{form1.month}} is due on {{form1.due_date}}.\nAmount: {{form1.amount}}\nIf you have already paid, please ignore this message. Thank you!"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "tenant name: [[tenant_name]]\nmonth: [[month]]\ndue date: [[due_date]]\namount: [[amount]]"
+  - trigger: "/leaserenew"
+    replace: "Hi {{form1.tenant_name}},\nYour lease for {{form1.property}} ends on {{form1.lease_end_date}}, and we would be glad to have you stay.\nPlease let us know by {{d1}} whether you would like to renew, and we will send you the renewal terms."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%Y-%m-%d"
+          offset: 1209600
+      - name: form1
+        type: form
+        params:
+          layout: "tenant name: [[tenant_name]]\nproperty: [[property]]\nlease end date: [[lease_end_date]]"
+  - trigger: "/entrynotice"
+    replace: "Hi {{form1.tenant_name}},\nWe need to enter unit {{form1.unit}} for {{form1.reason}}.\nDate: {{form1.date}}\nTime window: {{form1.time_window}}\nYou do not need to be home. If this time does not work for you, please reply and we will find another."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "tenant name: [[tenant_name]]\nunit: [[unit]]\nreason: [[reason]]\ndate: [[date]]\ntime window: [[time_window]]"
+          fields:
+            reason:
+              type: choice
+              values:
+                - "a scheduled repair"
+                - "a routine inspection"
+                - "a smoke alarm check"
+                - "pest control"
+  - trigger: "/repairdone"
+    replace: "Hi {{form1.tenant_name}}, the repair for {{form1.issue}} was completed on {{d1}}. If anything is still not working, please reply to this message and we will take another look."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%Y-%m-%d"
+      - name: form1
+        type: form
+        params:
+          layout: "tenant name: [[tenant_name]]\nissue: [[issue]]"
+  - trigger: "/rentlate"
+    replace: "Hi {{form1.tenant_name}},\nOur records show that rent for {{form1.month}} ({{form1.amount}}) has not been received yet.\nCould you let us know when we can expect payment? If you have already paid, please send the payment details so we can update our records."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "tenant name: [[tenant_name]]\nmonth: [[month]]\namount: [[amount]]"
+  - trigger: "/moveout"
+    replace: "Hi {{form1.tenant_name}},\nHere is the checklist for your move-out on {{form1.move_out_date}}:\n1) Remove all belongings and clean the unit\n2) Return all keys and access cards\n3) Send us your forwarding address\nWe will also schedule a final walk-through with you. Please reply with a time that suits you."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "tenant name: [[tenant_name]]\nmove out date: [[move_out_date]]"
+  - trigger: "/shutoff"
+    replace: "Dear residents,\nThe {{form1.service}} will be off on {{form1.date}} from {{form1.start_time}} to {{form1.end_time}} for {{form1.reason}}.\nWe are sorry for the inconvenience. Questions: [Phone]"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "service: [[service]]\ndate: [[date]]\nstart time: [[start_time]]\nend time: [[end_time]]\nreason: [[reason]]"
+          fields:
+            service:
+              type: choice
+              values:
+                - "water"
+                - "electricity"
+                - "gas"
+                - "elevator"
+                - "internet"
+  - trigger: "/afterhours"
+    replace: "Thank you for your message. Our office is closed right now, and we will reply {{form1.reply_time}}.\nFor a fire or a gas smell, call your local emergency number first. For urgent repairs such as flooding, please call [Phone]."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "reply time: [[reply_time]]"
+          fields:
+            reply_time:
+              type: choice
+              values:
+                - "tomorrow morning"
+                - "on the next business day"
+  - trigger: "/unitavail"
+    replace: "Hi {{form1.name}}, thank you for your interest in {{form1.property}}.\nThe unit is available from {{form1.available_date}}. Rent: {{form1.rent}} per month.\nWould you like to schedule a viewing? Please send two or three times that suit you."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nproperty: [[property]]\navailable date: [[available_date]]\nrent: [[rent]]"

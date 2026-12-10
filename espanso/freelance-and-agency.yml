@@ -1,0 +1,93 @@
+# Freelance and agency — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/inquiry"
+    replace: "Hi {{form1.name}}, thank you for your message. I would be glad to help with {{form1.project}}.\nTo prepare a quote, could you tell me the deadline, the budget range and where the work will be used?"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nproject: [[project]]"
+  - trigger: "/estimate"
+    replace: "Hi {{form1.name}}, here is my quote.\nWork: {{form1.scope_of_work}}\nPrice: {{form1.price}}\nDelivery: {{form1.delivery_date}}\nThis quote is valid until {{d1}}."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%Y-%m-%d"
+          offset: 1209600
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nscope of work: [[scope_of_work]]\nprice: [[price]]\ndelivery date: [[delivery_date]]"
+  - trigger: "/kickoff"
+    replace: "Hi {{form1.name}}, thank you for confirming. I will start on {{form1.start_date}} and send the first draft by {{form1.draft_date}}.\nTo begin, I need: {{form1.what_i_need}}"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nstart date: [[start_date]]\ndraft date: [[draft_date]]\nwhat i need: [[what_i_need]]"
+          fields:
+            what_i_need:
+              multiline: true
+  - trigger: "/draft"
+    replace: "Hi {{form1.name}}, the {{form1.version}} is ready: {{form1.link}}\nPlease send your comments by {{d1}} so we stay on schedule."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 259200
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nversion: [[version]]\nlink: [[link]]"
+          fields:
+            version:
+              type: choice
+              values:
+                - "first draft"
+                - "revised draft"
+                - "final version"
+  - trigger: "/bill"
+    replace: "Hi {{form1.name}}, invoice {{form1.invoice_number}} for {{form1.project}} is attached.\nAmount: {{form1.amount}}\nPayment is due by {{d1}}. Thank you for working with me."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%Y-%m-%d"
+          offset: 1209600
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ninvoice number: [[invoice_number]]\nproject: [[project]]\namount: [[amount]]"
+  - trigger: "/revision"
+    replace: "Thank you for the comments. The quote includes {{form1.rounds}} of revisions. I will send the updated version by {{form1.date}}."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "rounds: [[rounds]]\ndate: [[date]]"
+          fields:
+            rounds:
+              type: choice
+              values:
+                - "one round"
+                - "two rounds"
+                - "three rounds"
+  - trigger: "/extra"
+    replace: "The change you asked for is outside the agreed scope. I can do it for an additional {{form1.extra_price}}, and it would add {{form1.extra_time}} to the schedule. Shall I go ahead?"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "extra price: [[extra_price]]\nextra time: [[extra_time]]"
+  - trigger: "/busy"
+    replace: "Thank you for thinking of me. I am fully booked until {{form1.date}}. If your schedule allows, I would be glad to start after that."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "date: [[date]]"
+  - trigger: "/sign"
+    replace: "Best regards,\n[Your name]\n[Company]\n[Email] | [Phone]\n[Website]"

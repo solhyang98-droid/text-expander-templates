@@ -1,0 +1,94 @@
+# Salon and beauty — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/appt"
+    replace: "Hi {{form1.client_name}}, your appointment at [Company] is confirmed.\nService: {{form1.service}}\nDate: {{form1.date}}\nTime: {{form1.time}}"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "client name: [[client_name]]\nservice: [[service]]\ndate: [[date]]\ntime: [[time]]"
+  - trigger: "/remind"
+    replace: "Hi {{form1.client_name}}, this is a reminder of your appointment tomorrow, {{d1}}, at {{form1.time}}.\nIf you need to change it, please let us know today."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 86400
+      - name: form1
+        type: form
+        params:
+          layout: "client name: [[client_name]]\ntime: [[time]]"
+  - trigger: "/moveappt"
+    replace: "Hi {{form1.client_name}}, your appointment has been moved.\nNew date: {{form1.new_date}}\nNew time: {{form1.new_time}}"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "client name: [[client_name]]\nnew date: [[new_date]]\nnew time: [[new_time]]"
+  - trigger: "/cancelrule"
+    replace: "You can cancel or change an appointment free of charge up to {{form1.notice}} hours before it starts. Please call [Phone] or reply to this message."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "notice: [[notice]]"
+          fields:
+            notice:
+              type: choice
+              values:
+                - "24"
+                - "48"
+  - trigger: "/noshow"
+    replace: "Hi {{form1.client_name}}, we missed you at your appointment today. Would you like to book a new time? Reply to this message or call [Phone]."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "client name: [[client_name]]"
+  - trigger: "/prices"
+    replace: "Thank you for asking. Our current price list is at [Website]. The final price can depend on {{form1.depends_on}}, and we always confirm it with you before we start."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "depends on: [[depends_on]]"
+          fields:
+            depends_on:
+              type: choice
+              values:
+                - "hair length"
+                - "the time needed"
+                - "the products used"
+  - trigger: "/firstvisit"
+    replace: "We look forward to your first visit to [Company]. Please arrive {{form1.minutes}} minutes early so we can talk about what you would like.\nAddress: [Address]"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "minutes: [[minutes]]"
+          fields:
+            minutes:
+              type: choice
+              values:
+                - "5"
+                - "10"
+                - "15"
+  - trigger: "/aftercare"
+    replace: "Thank you for visiting us today, {{form1.client_name}}. For the best result: {{form1.care_advice}}\nIf you have any questions, just reply to this message."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "client name: [[client_name]]\ncare advice: [[care_advice]]"
+          fields:
+            care_advice:
+              multiline: true
+  - trigger: "/waitlist"
+    replace: "That time is already taken, but I have added you to the waiting list for {{form1.date}}. I will message you right away if a place opens up."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "date: [[date]]"

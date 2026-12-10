@@ -1,0 +1,118 @@
+# Recruiting — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/outreach"
+    replace: "Hi {{form1.name}},\nI came across your profile and your experience in {{form1.field}} stood out. We are hiring a {{form1.role}} at [Company], and I think you could be a great fit.\nWould you be open to a short call {{form1.time}}?"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nfield: [[field]]\nrole: [[role]]\ntime: [[time]]"
+          fields:
+            time:
+              type: choice
+              values:
+                - "this week"
+                - "next week"
+  - trigger: "/applied"
+    replace: "Hi {{form1.name}},\nThank you for applying for the {{form1.role}} position at [Company]. We have received your application and will be in touch by {{d1}}."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%Y-%m-%d"
+          offset: 1209600
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nrole: [[role]]"
+  - trigger: "/interview"
+    replace: "Hi {{form1.name}},\nWe would like to invite you to an interview for the {{form1.role}} position.\nDate and time: {{form1.date_and_time}}\nFormat: {{form1.format}}\nLocation or link: {{form1.location_or_link}}\nPlease confirm by {{d1}}."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 172800
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nrole: [[role]]\ndate and time: [[date_and_time]]\nformat: [[format]]\nlocation or link: [[location_or_link]]"
+          fields:
+            format:
+              type: choice
+              values:
+                - "video call"
+                - "phone call"
+                - "in person"
+  - trigger: "/decline"
+    replace: "Hi {{form1.name}},\nThank you for your interest in the {{form1.role}} position and for the time you spent with us. After careful consideration, we have decided to move forward with other candidates.\nWe appreciate your interest in [Company] and wish you every success."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nrole: [[role]]"
+  - trigger: "/offer"
+    replace: "Hi {{form1.name}},\nI am happy to let you know that we would like to offer you the {{form1.role}} position. The offer letter is attached.\nPlease review it and let me know your decision by {{d1}}. I am glad to answer any questions."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 432000
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nrole: [[role]]"
+  - trigger: "/offerfollow"
+    replace: "Hi {{form1.name}},\nI wanted to follow up on the offer we sent on {{form1.date_sent}}. Do you have any questions I can help with before you decide?"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ndate sent: [[date_sent]]"
+  - trigger: "/nextround"
+    replace: "Hi {{form1.name}},\nThank you for interviewing with us. We would like to invite you to the next step: {{form1.next_step}}.\nPlease send a few times that work for you {{form1.when}}."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nnext step: [[next_step]]\nwhen: [[when]]"
+          fields:
+            when:
+              type: choice
+              values:
+                - "this week"
+                - "next week"
+  - trigger: "/afterinterview"
+    replace: "Hi {{form1.name}}, thank you for taking the time to speak with us today. We will share an update by {{d1}}."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 604800
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]"
+  - trigger: "/newtime"
+    replace: "Hi {{form1.name}}, I am sorry, we need to move your interview. Would {{form1.new_date_and_time}} work for you?"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nnew date and time: [[new_date_and_time]]"
+  - trigger: "/references"
+    replace: "Hi {{form1.name}},\nAs a next step, could you send the names and contact details of {{form1.count}} professional references? Please let them know they may hear from us."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ncount: [[count]]"
+          fields:
+            count:
+              type: choice
+              values:
+                - "two"
+                - "three"

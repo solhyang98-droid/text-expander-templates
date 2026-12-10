@@ -1,0 +1,116 @@
+# IT help desk — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/ticket"
+    replace: "Hi {{form1.name}}, your request has been received (ticket {{form1.ticket_number}}).\nWe will reply {{form1.reply_time}}."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nticket number: [[ticket_number]]\nreply time: [[reply_time]]"
+          fields:
+            reply_time:
+              type: choice
+              values:
+                - "within 4 hours"
+                - "within one business day"
+                - "within two business days"
+  - trigger: "/repro"
+    replace: "Hi {{form1.name}}, to find the cause, please send the following:\n1) Your operating system and the app version\n2) The steps that lead to the problem\n3) A screenshot or the exact error message"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]"
+  - trigger: "/outage"
+    replace: "[Service notice] Since {{d1}} on {{d2}}, {{form1.service}} has not been working properly.\nWe are looking into the cause and will post the next update {{form1.next_update}}."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%H:%M"
+      - name: d2
+        type: date
+        params:
+          format: "%Y-%m-%d"
+      - name: form1
+        type: form
+        params:
+          layout: "service: [[service]]\nnext update: [[next_update]]"
+          fields:
+            next_update:
+              type: choice
+              values:
+                - "in 30 minutes"
+                - "in one hour"
+                - "when it is fixed"
+  - trigger: "/restored"
+    replace: "[Resolved] {{form1.service}} has been working normally since {{d1}}.\nCause: {{form1.cause}}\nWe are sorry for the trouble."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%H:%M"
+      - name: form1
+        type: form
+        params:
+          layout: "service: [[service]]\ncause: [[cause]]"
+          fields:
+            cause:
+              multiline: true
+  - trigger: "/maint"
+    replace: "[Maintenance] Planned maintenance takes place on {{d1}} from {{form1.start_time}} to {{form1.end_time}}.\nDuring this time {{form1.what_is_affected}} will not be available."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 86400
+      - name: form1
+        type: form
+        params:
+          layout: "start time: [[start_time]]\nend time: [[end_time]]\nwhat is affected: [[what_is_affected]]"
+  - trigger: "/password"
+    replace: "We cannot see your password, so we cannot change it for you.\nPlease use the password reset link on the sign-in page to set a new one."
+  - trigger: "/closing"
+    replace: "This request looks resolved, so we will close the ticket on {{d1}}.\nIf the problem comes back before then, just reply to this message."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%Y-%m-%d"
+          offset: 259200
+  - trigger: "/review"
+    replace: "{{form1.type}}: "
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "type: [[type]]"
+          fields:
+            type:
+              type: choice
+              values:
+                - "Suggestion"
+                - "Question"
+                - "Must fix"
+  - trigger: "/standup"
+    replace: "{{d1}} ({{d2}}) stand-up\n- Yesterday: {{form1.yesterday}}\n- Today: {{form1.today}}\n- Blocked by: {{form1.blocked_by_nothing}}"
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%Y-%m-%d"
+      - name: d2
+        type: date
+        params:
+          format: "%A"
+      - name: form1
+        type: form
+        params:
+          layout: "yesterday: [[yesterday]]\ntoday: [[today]]\nblocked by nothing: [[blocked_by_nothing]]"
+          fields:
+            yesterday:
+              multiline: true
+            today:
+              multiline: true

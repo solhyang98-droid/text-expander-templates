@@ -23,6 +23,27 @@ Copy them into any text expander. To use them in one click on Windows, Mac or th
 - [Nonprofit and fundraising](sets/nonprofit-and-fundraising.md) (11 phrases)
 - [Gym and fitness studio](sets/gym-and-fitness-studio.md) (11 phrases)
 
+## Use with espanso
+
+Every English set is also ready as an [espanso](https://espanso.org) match file. Copy a file into your espanso `match` folder (run `espanso path` to find it) and restart espanso. Fill-in fields open as a small form, dates are filled in for you.
+
+- [Customer support](espanso/customer-support.yml)
+- [Sales and scheduling](espanso/sales-and-scheduling.yml)
+- [IT help desk](espanso/it-help-desk.yml)
+- [Restaurant and café](espanso/restaurant-and-cafe.yml)
+- [Salon and beauty](espanso/salon-and-beauty.yml)
+- [Clinic and dental office](espanso/clinic-and-dental-office.yml)
+- [Real estate](espanso/real-estate.yml)
+- [Freelance and agency](espanso/freelance-and-agency.yml)
+- [Teachers and schools](espanso/teachers-and-schools.yml)
+- [Recruiting](espanso/recruiting.yml)
+- [HR and people](espanso/hr-and-people.yml)
+- [Bookkeeping and invoicing](espanso/bookkeeping-and-invoicing.yml)
+- [Customer success](espanso/customer-success.yml)
+- [Property management](espanso/property-management.yml)
+- [Nonprofit and fundraising](espanso/nonprofit-and-fundraising.yml)
+- [Gym and fitness studio](espanso/gym-and-fitness-studio.yml)
+
 ## Other languages
 
 - [한국어](sets/ko/README.md)

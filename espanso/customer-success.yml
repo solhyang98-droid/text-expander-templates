@@ -1,0 +1,97 @@
+# Customer success — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/checkin"
+    replace: "Hi {{form1.name}},\nIt has been {{form1.time}} since your team started using [Company]. How is everything going so far?\nIf there is anything I can help with, just reply to this message."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ntime: [[time]]"
+          fields:
+            time:
+              type: choice
+              values:
+                - "a week"
+                - "two weeks"
+                - "a month"
+  - trigger: "/onboardcall"
+    replace: "Hi {{form1.name}},\nWelcome aboard! I am [Your name], your customer success manager. I would like to schedule a short onboarding call to help your team get set up.\nWould {{d1}} or {{d2}} work for you?"
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A"
+          offset: 172800
+      - name: d2
+        type: date
+        params:
+          format: "%A"
+          offset: 259200
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]"
+  - trigger: "/renewal"
+    replace: "Hi {{form1.name}},\nYour {{form1.plan}} subscription renews on {{form1.renewal_date}}. No action is needed if you would like to continue.\nIf you want to change your plan or have questions before then, I am happy to help."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nplan: [[plan]]\nrenewal date: [[renewal_date]]"
+  - trigger: "/newfeature"
+    replace: "Hi {{form1.name}},\nWe have just released {{form1.feature_name}}:\n{{form1.what_it_does}}\nYou can try it now at {{form1.link}}. I would love to hear what you think."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nfeature name: [[feature_name]]\nwhat it does: [[what_it_does]]\nlink: [[link]]"
+          fields:
+            what_it_does:
+              multiline: true
+  - trigger: "/bizreview"
+    replace: "Hi {{form1.name}},\nI would like to set up a {{form1.review}} review to look at how your team is using [Company] and plan the next steps.\nDoes {{form1.date_and_time}} work for you?"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nreview: [[review]]\ndate and time: [[date_and_time]]"
+          fields:
+            review:
+              type: choice
+              values:
+                - "quarterly"
+                - "yearly"
+  - trigger: "/inactive"
+    replace: "Hi {{form1.name}},\nI noticed your team has not signed in for a while. Is anything getting in the way?\nI would be glad to set up a quick call to help you get more out of [Company]."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]"
+  - trigger: "/feedback"
+    replace: "Hi {{form1.name}},\nWe are always working to improve, and your opinion matters. Would you take two minutes to share your feedback?\n{{form1.survey_link}}"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nsurvey link: [[survey_link]]"
+  - trigger: "/escalated"
+    replace: "Hi {{form1.name}},\nThank you for your patience. I have shared this issue with our {{form1.team}} team and marked it as a priority.\nI will update you by {{d1}}, or sooner if we have news."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 86400
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nteam: [[team]]"
+  - trigger: "/sorrytogo"
+    replace: "Hi {{form1.name}},\nWe are sorry to see you go. Your subscription will stay active until {{form1.end_date}}.\nIf you have a moment, could you tell us what we could have done better? Your feedback helps us improve."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nend date: [[end_date]]"

@@ -1,0 +1,79 @@
+# Real estate — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/listing"
+    replace: "Hello, thank you for contacting [Company].\nThe property you asked about ({{form1.property}}) is {{form1.status}}.\nIf you tell me your budget and preferred moving date, I can also suggest similar properties."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "property: [[property]]\nstatus: [[status]]"
+          fields:
+            status:
+              type: choice
+              values:
+                - "available"
+                - "under offer"
+                - "no longer available"
+  - trigger: "/viewing"
+    replace: "Please send me two or three dates and times that suit you for a viewing, and I will arrange it with the owner."
+  - trigger: "/viewok"
+    replace: "Hi {{form1.name}}, your viewing is confirmed.\nDate: {{form1.date}}\nTime: {{form1.time}}\nMeeting point: {{form1.meeting_point}}\nIf your plans change, please let me know at least one day before."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ndate: [[date]]\ntime: [[time]]\nmeeting point: [[meeting_point]]"
+  - trigger: "/afterview"
+    replace: "Hi {{form1.name}}, thank you for coming to the viewing today. If you have more questions or would like to see other properties, just let me know."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]"
+  - trigger: "/papers"
+    replace: "The documents needed depend on the type of contract. I will send you the full list separately. Please bring a photo ID in any case."
+  - trigger: "/pricecheck"
+    replace: "I will ask the owner about the price and get back to you {{form1.reply_time}}."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "reply time: [[reply_time]]"
+          fields:
+            reply_time:
+              type: choice
+              values:
+                - "later today"
+                - "tomorrow morning"
+                - "within two days"
+  - trigger: "/signing"
+    replace: "Here are the details for signing the contract.\nDate: {{form1.date}}\nTime: {{form1.time}}\nPlace: [Company], [Address]"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "date: [[date]]\ntime: [[time]]"
+  - trigger: "/photos"
+    replace: "Would you like more photos of the {{form1.part}}? I can send them today."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "part: [[part]]"
+          fields:
+            part:
+              type: choice
+              values:
+                - "living room"
+                - "kitchen"
+                - "bathroom"
+                - "outside area"
+                - "whole property"
+  - trigger: "/onsite"
+    replace: "I am showing a property right now and cannot answer in detail. I saw your message at {{d1}} and will get back to you as soon as I am finished."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%H:%M"

@@ -1,0 +1,63 @@
+# Restaurant and café — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/table"
+    replace: "Hi {{form1.guest_name}}, your table at [Company] is booked.\nDate: {{form1.date}}\nTime: {{form1.time}}\nGuests: {{form1.number_of_guests}}\nIf your plans change, please call us at [Phone]."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "guest name: [[guest_name]]\ndate: [[date]]\ntime: [[time]]\nnumber of guests: [[number_of_guests]]"
+  - trigger: "/openhours"
+    replace: "[Company] is open {{form1.opening_days}}, from {{form1.opening_time}} to {{form1.closing_time}}.\nAddress: [Address]\nPhone: [Phone]"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "opening days: [[opening_days]]\nopening time: [[opening_time]]\nclosing time: [[closing_time]]"
+  - trigger: "/fullhouse"
+    replace: "Thank you for your request. I am sorry, we are fully booked at that time.\nWe still have a table at {{form1.other_time}}. Would you like me to reserve it for you?"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "other time: [[other_time]]"
+  - trigger: "/allergy"
+    replace: "Thank you for telling us about the {{form1.allergy_or_diet}}. I have passed this on to the kitchen.\nPlease remind your server when you arrive so we can take good care of you."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "allergy or diet: [[allergy_or_diet]]"
+  - trigger: "/pickup"
+    replace: "Hi {{form1.name}}, your order is confirmed and will be ready for pickup at {{form1.pickup_time}}.\nPickup address: [Address]"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\npickup time: [[pickup_time]]"
+  - trigger: "/group"
+    replace: "Thank you for your group booking request. To prepare an offer, please tell us:\n1) The date and time\n2) The number of guests\n3) Any dietary needs"
+  - trigger: "/latetable"
+    replace: "Hi {{form1.guest_name}}, we hold your table for {{form1.holding_time}} minutes after the booked time. If you are running late, please call us at [Phone]."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "guest name: [[guest_name]]\nholding time: [[holding_time]]"
+          fields:
+            holding_time:
+              type: choice
+              values:
+                - "10"
+                - "15"
+                - "20"
+  - trigger: "/menulink"
+    replace: "You can see our current menu at [Website]. If you have a question about a dish, I am happy to help."
+  - trigger: "/guestthanks"
+    replace: "Hi {{form1.guest_name}}, thank you for visiting [Company] and for your kind review. We hope to welcome you again soon."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "guest name: [[guest_name]]"

@@ -1,0 +1,116 @@
+# Gym and fitness studio — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/trialok"
+    replace: "Hi {{form1.name}},\nYour trial {{form1.session}} is booked!\nDate: {{form1.date}}\nTime: {{form1.time}}\nPlease bring water, a towel and comfortable clothes, and arrive 10 minutes early to sign in."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nsession: [[session]]\ndate: [[date]]\ntime: [[time]]"
+          fields:
+            session:
+              type: choice
+              values:
+                - "class"
+                - "gym visit"
+                - "personal training session"
+  - trigger: "/classbooked"
+    replace: "Hi {{form1.name}}, you are booked into {{form1.class_name}} on {{form1.date}} at {{form1.time}}.\nIf you cannot make it, please cancel at least {{form1.hours}} hours before so someone on the waitlist can join."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nclass name: [[class_name]]\ndate: [[date]]\ntime: [[time]]\nhours: [[hours]]"
+          fields:
+            hours:
+              type: choice
+              values:
+                - "2"
+                - "12"
+                - "24"
+  - trigger: "/classchange"
+    replace: "Hi {{form1.name}},\nPlease note a change to {{form1.class_name}} on {{form1.date}}:\n{{form1.change}}: {{form1.details}}\nWe are sorry for any inconvenience."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nclass name: [[class_name]]\ndate: [[date]]\nchange: [[change]]\ndetails: [[details]]"
+          fields:
+            change:
+              type: choice
+              values:
+                - "New time"
+                - "New instructor"
+                - "New room"
+                - "Class canceled"
+  - trigger: "/memrenew"
+    replace: "Hi {{form1.name}},\nYour {{form1.membership_type}} membership ends on {{form1.end_date}}.\nTo keep training without a break, you can renew {{form1.how}}. Let us know if you have any questions."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nmembership type: [[membership_type]]\nend date: [[end_date]]\nhow: [[how]]"
+          fields:
+            how:
+              type: choice
+              values:
+                - "at the front desk"
+                - "online"
+                - "by replying to this message"
+  - trigger: "/newmember"
+    replace: "Hi {{form1.name}},\nWelcome to [Company]! Your membership starts on {{form1.start_date}}, and your member number is {{form1.member_number}}.\nIf you would like a tour of the equipment, just ask any staff member."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nstart date: [[start_date]]\nmember number: [[member_number]]"
+  - trigger: "/gymhours"
+    replace: "[Company] is open:\nWeekdays: {{form1.weekday_hours}}\nWeekends: {{form1.weekend_hours}}\nHoliday hours may differ.\nAddress: [Address]"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "weekday hours: [[weekday_hours]]\nweekend hours: [[weekend_hours]]"
+  - trigger: "/classfull"
+    replace: "Hi {{form1.name}}, {{form1.class_name}} on {{form1.date}} is full. We have added you to the waitlist and will message you if a spot opens up."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nclass name: [[class_name]]\ndate: [[date]]"
+  - trigger: "/memhold"
+    replace: "Hi {{form1.name}},\nYour membership is on hold from {{form1.start_date}} to {{form1.end_date}} and will restart on {{form1.restart_date}}.\nWe look forward to seeing you back!"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nstart date: [[start_date]]\nend date: [[end_date]]\nrestart date: [[restart_date]]"
+  - trigger: "/missedyou"
+    replace: "Hi {{form1.name}},\nWe have not seen you at [Company] for a while and wanted to check in. Is there anything we can do to help you get back into your routine?\nHere is our current class schedule: {{form1.link}}"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nlink: [[link]]"
+  - trigger: "/ptfirst"
+    replace: "Hi {{form1.name}},\nThank you for your interest in personal training. Your first session with {{form1.trainer_name}} is on {{form1.date_and_time}}.\nPlease fill in the short goals form before you arrive: {{form1.link}}"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ntrainer name: [[trainer_name]]\ndate and time: [[date_and_time]]\nlink: [[link]]"
+  - trigger: "/gymclosed"
+    replace: "[Company] will be closed on {{form1.date}} for {{form1.reason}}.\nWe are sorry for the inconvenience and look forward to seeing you again soon."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "date: [[date]]\nreason: [[reason]]"
+          fields:
+            reason:
+              type: choice
+              values:
+                - "a public holiday"
+                - "equipment maintenance"
+                - "a private event"

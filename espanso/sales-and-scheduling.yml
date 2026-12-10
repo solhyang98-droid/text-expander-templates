@@ -1,0 +1,86 @@
+# Sales and scheduling — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/intro"
+    replace: "Hi {{form1.name}}, thank you for your interest in [Company]. I would be glad to show you how it works.\nWould a short call on {{d1}} or {{d2}} suit you?"
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A"
+          offset: 172800
+      - name: d2
+        type: date
+        params:
+          format: "%A"
+          offset: 259200
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]"
+  - trigger: "/quote"
+    replace: "Hi {{form1.name}}, here is the quote you asked for.\nItem: {{form1.item}}\nPrice: {{form1.price}}\nThis quote is valid until {{d1}}."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%Y-%m-%d"
+          offset: 1209600
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nitem: [[item]]\nprice: [[price]]"
+  - trigger: "/followup"
+    replace: "Hi {{form1.name}}, I wanted to follow up on the quote I sent on {{form1.date_sent}}. Do you have any questions I can help with?"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ndate sent: [[date_sent]]"
+  - trigger: "/meeting"
+    replace: "Hi {{form1.name}}, this confirms our meeting.\nDate: {{form1.date}}\nTime: {{form1.time}}\nPlace or link: {{form1.place_or_link}}"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ndate: [[date]]\ntime: [[time]]\nplace or link: [[place_or_link]]"
+  - trigger: "/resched"
+    replace: "Hi {{form1.name}}, I am sorry, I need to move our meeting. Would {{form1.new_date_and_time}} work for you?"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nnew date and time: [[new_date_and_time]]"
+  - trigger: "/recap"
+    replace: "Hi {{form1.name}}, thank you for your time today. Here is a short summary of what we agreed:\n"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]"
+  - trigger: "/invoice"
+    replace: "Hi {{form1.name}}, invoice {{form1.invoice_number}} is attached. The amount is {{form1.amount}} and payment is due by {{d1}}."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%Y-%m-%d"
+          offset: 2592000
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ninvoice number: [[invoice_number]]\namount: [[amount]]"
+  - trigger: "/reminder"
+    replace: "Hi {{form1.name}}, a friendly reminder that invoice {{form1.invoice_number}} was due on {{form1.due_date}}. Please let me know if you need another copy."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ninvoice number: [[invoice_number]]\ndue date: [[due_date]]"
+  - trigger: "/away"
+    replace: "Thank you for your message. I am out of the office until {{form1.return_date}} and will reply when I am back.\nFor urgent matters, please contact {{form1.contact}}."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "return date: [[return_date]]\ncontact: [[contact]]"

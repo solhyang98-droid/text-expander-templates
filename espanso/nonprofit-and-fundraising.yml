@@ -1,0 +1,112 @@
+# Nonprofit and fundraising — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/donthanks"
+    replace: "Dear {{form1.donor_name}},\nThank you for your generous gift of {{form1.amount}} to [Company]. Your support helps us {{form1.what_the_gift_supports}}.\nWe are truly grateful to have you with us."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "donor name: [[donor_name]]\namount: [[amount]]\nwhat the gift supports: [[what_the_gift_supports]]"
+  - trigger: "/receipt"
+    replace: "Dear {{form1.donor_name}},\nYour donation receipt for {{form1.amount}}, received on {{form1.date_received}}, is attached. Please keep it for your records.\nIf any details are incorrect, just reply to this message and we will correct it."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "donor name: [[donor_name]]\namount: [[amount]]\ndate received: [[date_received]]"
+  - trigger: "/volshift"
+    replace: "Hi {{form1.volunteer_name}},\nThank you for signing up to volunteer! Here are your shift details:\nEvent: {{form1.event}}\nDate: {{form1.date}}\nTime: {{form1.time}}\nPlace: {{form1.place}}\nPlease let us know if you can no longer make it."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "volunteer name: [[volunteer_name]]\nevent: [[event]]\ndate: [[date]]\ntime: [[time]]\nplace: [[place]]"
+  - trigger: "/volremind"
+    replace: "Hi {{form1.volunteer_name}}, a quick reminder about your volunteer shift tomorrow, {{d1}}, at {{form1.time}}. Please check in with {{form1.contact_person}} when you arrive. Thank you!"
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 86400
+      - name: form1
+        type: form
+        params:
+          layout: "volunteer name: [[volunteer_name]]\ntime: [[time]]\ncontact person: [[contact_person]]"
+  - trigger: "/eventinvite"
+    replace: "Dear {{form1.name}},\nYou are warmly invited to {{form1.event_name}} on {{form1.date}} at {{form1.place}}.\n{{form1.about_the_event}}\nPlease RSVP by {{d1}}."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 604800
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nevent name: [[event_name]]\ndate: [[date]]\nplace: [[place]]\nabout the event: [[about_the_event]]"
+          fields:
+            about_the_event:
+              multiline: true
+  - trigger: "/monthlythanks"
+    replace: "Dear {{form1.donor_name}},\nThank you for setting up a monthly gift of {{form1.amount}}. Regular support like yours helps us plan ahead.\nYou can change or stop your gift at any time by replying to this message."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "donor name: [[donor_name]]\namount: [[amount]]"
+  - trigger: "/impact"
+    replace: "Dear {{form1.donor_name}},\nHere is a short update on what your support made possible {{form1.period}}:\n{{form1.highlights}}\nThank you for being part of this work."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "donor name: [[donor_name]]\nperiod: [[period]]\nhighlights: [[highlights]]"
+          fields:
+            highlights:
+              multiline: true
+            period:
+              type: choice
+              values:
+                - "this month"
+                - "this quarter"
+                - "this year"
+  - trigger: "/volthanks"
+    replace: "Hi {{form1.volunteer_name}},\nThank you for giving your time at {{form1.event}} on {{form1.date}}. Your help made a real difference.\nWe hope to see you again soon!"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "volunteer name: [[volunteer_name]]\nevent: [[event]]\ndate: [[date]]"
+  - trigger: "/inkind"
+    replace: "Dear {{form1.donor_name}},\nThank you for donating {{form1.items}}. We received them on {{d1}}, and they will go to {{form1.program}}.\nWe are grateful for your kindness."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%Y-%m-%d"
+      - name: form1
+        type: form
+        params:
+          layout: "donor name: [[donor_name]]\nitems: [[items]]\nprogram: [[program]]"
+  - trigger: "/giftchange"
+    replace: "Dear {{form1.donor_name}},\nWe have updated your recurring gift as you asked.\nNew amount: {{form1.new_amount}}\nStarting from: {{form1.start_date}}\nThank you for your continued support."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "donor name: [[donor_name]]\nnew amount: [[new_amount]]\nstart date: [[start_date]]"
+  - trigger: "/sponsor"
+    replace: "Dear {{form1.name}},\nI am reaching out from [Company] about {{form1.event_or_program}}. We are looking for partners to help {{form1.goal}}.\nWould you be open to a short call {{form1.time}} to talk about how we could work together?"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nevent or program: [[event_or_program]]\ngoal: [[goal]]\ntime: [[time]]"
+          fields:
+            time:
+              type: choice
+              values:
+                - "this week"
+                - "next week"

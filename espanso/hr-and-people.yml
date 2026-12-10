@@ -1,0 +1,105 @@
+# HR and people — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/firstday"
+    replace: "Hi {{form1.name}},\nWelcome to [Company]! We are excited to have you join us.\nStart date: {{form1.start_date}}\nTime and place: {{form1.time_and_place}}\nPlease bring a photo ID. {{form1.manager}} will meet you when you arrive."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nstart date: [[start_date]]\ntime and place: [[time_and_place]]\nmanager: [[manager]]"
+  - trigger: "/onboard"
+    replace: "Hi {{form1.name}},\nTo complete your onboarding, please finish the following by {{d1}}:\n{{form1.tasks}}\nLet me know if you have any questions."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 604800
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ntasks: [[tasks]]"
+          fields:
+            tasks:
+              multiline: true
+  - trigger: "/leaveok"
+    replace: "Hi {{form1.name}},\nYour {{form1.leave_type}} request from {{form1.start_date}} to {{form1.end_date}} has been approved.\nPlease make sure your work is handed over before you go."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nleave type: [[leave_type]]\nstart date: [[start_date]]\nend date: [[end_date]]"
+          fields:
+            leave_type:
+              type: choice
+              values:
+                - "vacation"
+                - "sick leave"
+                - "personal leave"
+                - "parental leave"
+  - trigger: "/policy"
+    replace: "Hi all,\nA quick reminder about our {{form1.policy_name}} policy:\n{{form1.key_points}}\nThe full policy is available at {{form1.link}}. Please reach out to HR with any questions."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "policy name: [[policy_name]]\nkey points: [[key_points]]\nlink: [[link]]"
+          fields:
+            key_points:
+              multiline: true
+  - trigger: "/timesheet"
+    replace: "Hi {{form1.name}}, a friendly reminder to submit your timesheet for {{form1.period}} by {{d1}}. Thank you!"
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 86400
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nperiod: [[period]]"
+  - trigger: "/leaveno"
+    replace: "Hi {{form1.name}},\nThank you for your leave request for {{form1.dates}}. Unfortunately, we cannot approve it as submitted because:\n{{form1.reason}}\nCould we find other dates that work? I am happy to talk it through."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ndates: [[dates]]\nreason: [[reason]]"
+          fields:
+            reason:
+              multiline: true
+  - trigger: "/perfreview"
+    replace: "Hi {{form1.name}},\nYour {{form1.review}} is scheduled for {{form1.date_and_time}}.\nPlease fill in the self-assessment by {{d1}} before we meet."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 259200
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nreview: [[review]]\ndate and time: [[date_and_time]]"
+          fields:
+            review:
+              type: choice
+              values:
+                - "performance review"
+                - "probation review"
+                - "one-year check-in"
+  - trigger: "/newhire"
+    replace: "Hi all,\nPlease join me in welcoming {{form1.name}}, who joins us as {{form1.role}} on {{form1.start_date}}. Feel free to say hello!"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nrole: [[role]]\nstart date: [[start_date]]"
+  - trigger: "/offboard"
+    replace: "Hi {{form1.name}},\nAs your last day ({{form1.last_day}}) approaches, here is what we need from you:\n1) Return your laptop and badge\n2) Hand over your work to {{form1.handover_person}}\n3) Complete the exit survey\nThank you for everything you have contributed."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nlast day: [[last_day]]\nhandover person: [[handover_person]]"

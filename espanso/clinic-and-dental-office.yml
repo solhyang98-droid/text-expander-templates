@@ -1,0 +1,93 @@
+# Clinic and dental office — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/apptok"
+    replace: "Hello {{form1.patient_name}}, your appointment at [Company] is confirmed for {{form1.date}} at {{form1.time}}.\nQuestions: [Phone]"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "patient name: [[patient_name]]\ndate: [[date]]\ntime: [[time]]"
+  - trigger: "/apptday"
+    replace: "Hello {{form1.patient_name}}, this is a reminder of your appointment tomorrow, {{d1}}, at {{form1.time}}.\nIf you need to change or cancel it, please contact us today."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 86400
+      - name: form1
+        type: form
+        params:
+          layout: "patient name: [[patient_name]]\ntime: [[time]]"
+  - trigger: "/apptmove"
+    replace: "Hello {{form1.patient_name}}, your appointment has been changed.\nNew appointment: {{form1.new_date}} at {{form1.new_time}}"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "patient name: [[patient_name]]\nnew date: [[new_date]]\nnew time: [[new_time]]"
+  - trigger: "/newpatient"
+    replace: "For your first visit, please bring a photo ID and a list of any medicines you take.\nPlease arrive {{form1.minutes}} minutes early to complete the registration form."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "minutes: [[minutes]]"
+          fields:
+            minutes:
+              type: choice
+              values:
+                - "10"
+                - "15"
+                - "20"
+  - trigger: "/clinichours"
+    replace: "[Company] is open {{form1.opening_days}}, from {{form1.opening_time}} to {{form1.closing_time}}.\nAddress: [Address]\nPhone: [Phone]"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "opening days: [[opening_days]]\nopening time: [[opening_time]]\nclosing time: [[closing_time]]"
+  - trigger: "/records"
+    replace: "We can prepare the {{form1.document}} you asked for.\nPlease bring a photo ID to the front desk to collect it."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "document: [[document]]"
+          fields:
+            document:
+              type: choice
+              values:
+                - "receipt"
+                - "itemized bill"
+                - "medical certificate"
+                - "copy of your records"
+  - trigger: "/results"
+    replace: "Hello {{form1.patient_name}}, your test results are ready. The doctor will explain them at your next visit. Which day would suit you?"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "patient name: [[patient_name]]"
+  - trigger: "/closedday"
+    replace: "[Company] will be closed on {{form1.date}}.\nReason: {{form1.reason}}\nThank you for your understanding."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "date: [[date]]\nreason: [[reason]]"
+          fields:
+            reason:
+              type: choice
+              values:
+                - "a public holiday"
+                - "staff training"
+                - "building maintenance"
+  - trigger: "/parking"
+    replace: "Parking is available {{form1.where}}. Please tell the front desk when you arrive."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "where: [[where]]"

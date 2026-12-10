@@ -1,0 +1,120 @@
+# Teachers and schools — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/welcome"
+    replace: "Dear parents and guardians,\nWelcome to {{form1.class_name}}! I am looking forward to a great year with your child.\nThe best way to reach me is [Email]. I usually reply within one school day."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "class name: [[class_name]]"
+  - trigger: "/absence"
+    replace: "Dear {{form1.parent_name}},\n{{form1.student_name}} was not in class today ({{d1}}). Could you let me know the reason so I can update the attendance record?\nIf your child is unwell, I hope they feel better soon."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+      - name: form1
+        type: form
+        params:
+          layout: "parent name: [[parent_name]]\nstudent name: [[student_name]]"
+  - trigger: "/conference"
+    replace: "Dear {{form1.parent_name}},\nI would like to meet with you to talk about {{form1.student_name}}'s progress.\nCould you join me {{form1.format}} on {{form1.date_and_time}}? If that time does not work, please suggest another."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "parent name: [[parent_name]]\nstudent name: [[student_name]]\nformat: [[format]]\ndate and time: [[date_and_time]]"
+          fields:
+            format:
+              type: choice
+              values:
+                - "in person at school"
+                - "by phone"
+                - "by video call"
+  - trigger: "/reportcard"
+    replace: "Dear parents and guardians,\nReport cards for {{form1.term}} are {{form1.delivery}}.\nIf you have any questions, please reply to this message and we can find a time to talk."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "term: [[term]]\ndelivery: [[delivery]]"
+          fields:
+            delivery:
+              type: choice
+              values:
+                - "coming home with students today"
+                - "now available online"
+  - trigger: "/supplies"
+    replace: "Reminder: on {{d1}}, students will need the following for {{form1.activity}}:\n{{form1.supplies}}\nThank you for your help."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A"
+          offset: 86400
+      - name: form1
+        type: form
+        params:
+          layout: "activity: [[activity]]\nsupplies: [[supplies]]"
+          fields:
+            supplies:
+              multiline: true
+  - trigger: "/fieldtrip"
+    replace: "Dear parents and guardians,\nOur class is going on a field trip to {{form1.place}} on {{form1.date}}.\nPlease sign and return the permission form by {{d1}}."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 432000
+      - name: form1
+        type: form
+        params:
+          layout: "place: [[place]]\ndate: [[date]]"
+  - trigger: "/missingwork"
+    replace: "Dear {{form1.parent_name}},\n{{form1.student_name}} has not yet handed in {{form1.assignment}}, which was due on {{form1.due_date}}.\nIt can still be turned in by {{d1}}. Please let me know if there is anything I can do to help."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 259200
+      - name: form1
+        type: form
+        params:
+          layout: "parent name: [[parent_name]]\nstudent name: [[student_name]]\nassignment: [[assignment]]\ndue date: [[due_date]]"
+  - trigger: "/goodnews"
+    replace: "Dear {{form1.parent_name}},\nI wanted to share some good news about {{form1.student_name}}:\n{{form1.what_happened}}\nPlease let them know how proud I am."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "parent name: [[parent_name]]\nstudent name: [[student_name]]\nwhat happened: [[what_happened]]"
+          fields:
+            what_happened:
+              multiline: true
+  - trigger: "/concern"
+    replace: "Dear {{form1.parent_name}},\nI am reaching out about {{form1.student_name}}. Lately I have noticed the following:\n{{form1.what_you_noticed}}\nI would value your thoughts. Could we talk this week?"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "parent name: [[parent_name]]\nstudent name: [[student_name]]\nwhat you noticed: [[what_you_noticed]]"
+          fields:
+            what_you_noticed:
+              multiline: true
+  - trigger: "/gotit"
+    replace: "Thank you for your message. I am teaching right now and will reply {{form1.reply_time}}."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "reply time: [[reply_time]]"
+          fields:
+            reply_time:
+              type: choice
+              values:
+                - "after school today"
+                - "by the end of tomorrow"

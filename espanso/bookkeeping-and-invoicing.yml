@@ -1,0 +1,89 @@
+# Bookkeeping and invoicing — reply templates for espanso (https://espanso.org)
+# Source: https://github.com/solhyang98-droid/text-expander-templates (CC0)
+matches:
+  - trigger: "/sendinvoice"
+    replace: "Hi {{form1.name}},\nPlease find attached invoice {{form1.invoice_number}} for {{form1.service_or_period}}.\nAmount due: {{form1.amount}}\nDue date: {{d1}}\nThank you for your business."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%Y-%m-%d"
+          offset: 2592000
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ninvoice number: [[invoice_number]]\nservice or period: [[service_or_period]]\namount: [[amount]]"
+  - trigger: "/duesoon"
+    replace: "Hi {{form1.name}}, a friendly reminder that invoice {{form1.invoice_number}} for {{form1.amount}} is due on {{form1.due_date}}. If you have already paid, please ignore this message."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ninvoice number: [[invoice_number]]\namount: [[amount]]\ndue date: [[due_date]]"
+  - trigger: "/overdue"
+    replace: "Hi {{form1.name}},\nOur records show that invoice {{form1.invoice_number}} for {{form1.amount}} was due on {{form1.due_date}} and is still open.\nCould you let me know when we can expect payment? If you have already paid, please send the payment details so I can match it."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ninvoice number: [[invoice_number]]\namount: [[amount]]\ndue date: [[due_date]]"
+  - trigger: "/paid"
+    replace: "Hi {{form1.name}}, thank you, we have received your payment of {{form1.amount}} for invoice {{form1.invoice_number}}. Your receipt is attached."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\namount: [[amount]]\ninvoice number: [[invoice_number]]"
+  - trigger: "/monthend"
+    replace: "Hi {{form1.name}},\nTo close the books for {{form1.month}}, please send the following by {{d1}}:\n{{form1.documents}}\nThank you!"
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%A, %Y-%m-%d"
+          offset: 432000
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nmonth: [[month]]\ndocuments: [[documents]]"
+          fields:
+            documents:
+              multiline: true
+  - trigger: "/creditnote"
+    replace: "Hi {{form1.name}},\nWe have issued credit note {{form1.credit_note_number}} for {{form1.amount}} to correct invoice {{form1.invoice_number}}. It is attached for your records."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\ncredit note number: [[credit_note_number]]\namount: [[amount]]\ninvoice number: [[invoice_number]]"
+  - trigger: "/billinginfo"
+    replace: "Hi {{form1.name}},\nTo set up your account, could you send your billing details?\n1) Legal company name\n2) Billing address\n3) Tax ID, if applicable\n4) Email address for invoices"
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]"
+  - trigger: "/expense"
+    replace: "Hi {{form1.name}},\nYour expense claim for {{form1.amount}} ({{form1.description}}) has been {{form1.status}}."
+    vars:
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\namount: [[amount]]\ndescription: [[description]]\nstatus: [[status]]"
+          fields:
+            status:
+              type: choice
+              values:
+                - "approved and will be paid in the next pay run"
+                - "returned because a receipt is missing"
+  - trigger: "/statement"
+    replace: "Hi {{form1.name}},\nPlease find attached your account statement as of {{d1}}. The total balance due is {{form1.balance}}.\nPlease let me know if anything does not match your records."
+    vars:
+      - name: d1
+        type: date
+        params:
+          format: "%Y-%m-%d"
+      - name: form1
+        type: form
+        params:
+          layout: "name: [[name]]\nbalance: [[balance]]"
