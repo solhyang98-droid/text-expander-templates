@@ -25,6 +25,7 @@ Copy them into any text expander. To use them in one click on Windows, Mac or th
 
 ## Other languages
 
+- [한국어](sets/ko/README.md)
 - [Español](sets/es/README.md)
 - [Português](sets/pt/README.md)
 - [日本語](sets/ja/README.md)
