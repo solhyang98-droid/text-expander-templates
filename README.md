@@ -2,7 +2,7 @@
 
 Free, ready-to-use reply templates for text expanders, grouped by job: customer support, sales, teachers, recruiters, clinics, freelancers and more. Each phrase has a short trigger (type `/thanks`, get the whole reply) and fill-in fields for names and dates.
 
-Copy them into any text expander. To use them in one click on Windows, Mac or the web, open the set on [Pine Shortcut](https://pineshortcut.com/en/templates?utm_source=github&utm_medium=repo&utm_campaign=tpl-repo) (no sign-up needed to browse).
+Copy them into any text expander. To use them in one click on Windows, Mac or the web, open the set on [Pine Shortcut](https://pineshortcut.com/en/templates?utm_source=github&utm_medium=repo&utm_campaign=tpl-repo) (no sign-up needed to browse). In Microsoft Edge, the [Pine Shortcut add-on](https://microsoftedge.microsoft.com/addons/detail/pbabiklolpaddkkhedinkflhhdoeogjf) expands them in any text box.
 
 ## Sets
 
