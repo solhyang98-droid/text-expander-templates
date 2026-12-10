@@ -19,6 +19,9 @@ Copy them into any text expander. To use them in one click on Windows, Mac or th
 - [HR and people](sets/hr-and-people.md) (9 phrases)
 - [Bookkeeping and invoicing](sets/bookkeeping-and-invoicing.md) (9 phrases)
 - [Customer success](sets/customer-success.md) (9 phrases)
+- [Property management](sets/property-management.md) (11 phrases)
+- [Nonprofit and fundraising](sets/nonprofit-and-fundraising.md) (11 phrases)
+- [Gym and fitness studio](sets/gym-and-fitness-studio.md) (11 phrases)
 
 ## Other languages
 
