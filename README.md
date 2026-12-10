@@ -20,6 +20,25 @@ Copy them into any text expander. To use them in one click on Windows, Mac or th
 - [Bookkeeping and invoicing](sets/bookkeeping-and-invoicing.md) (9 phrases)
 - [Customer success](sets/customer-success.md) (9 phrases)
 
+## Other languages
+
+- [Español](sets/es/README.md)
+- [Português](sets/pt/README.md)
+- [日本語](sets/ja/README.md)
+- [Deutsch](sets/de/README.md)
+- [Français](sets/fr/README.md)
+- [Italiano](sets/it/README.md)
+- [Nederlands](sets/nl/README.md)
+- [Polski](sets/pl/README.md)
+- [Türkçe](sets/tr/README.md)
+- [Русский](sets/ru/README.md)
+- [简体中文](sets/zh-hans/README.md)
+- [繁體中文](sets/zh-hant/README.md)
+- [Bahasa Indonesia](sets/id/README.md)
+- [Tiếng Việt](sets/vi/README.md)
+- [ไทย](sets/th/README.md)
+- [العربية](sets/ar/README.md)
+
 ## Field syntax
 
 The templates use Pine Shortcut field syntax. In other tools, replace fields such as `{input:Name}` with that tool's own placeholder.
